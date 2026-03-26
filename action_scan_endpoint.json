@@ -1,0 +1,31 @@
+{
+  "name": "Scan Endpoint",
+  "uuid": "7f5cc6a5-6020-4ea7-8830-87fc15f2c7e7",
+  "description": "Lance un scan de menaces sur un endpoint ThreatDown.",
+  "slug": "scan-endpoint",
+  "docker_parameters": "scan-endpoint",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "machine_id": {
+        "description": "ID de la machine ThreatDown cible",
+        "type": "string",
+        "title": "Machine ID"
+      }
+    },
+    "required": ["machine_id"],
+    "title": "EndpointArguments",
+    "type": "object"
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "job_id":     { "type": "string", "title": "Job ID" },
+      "status":     { "type": "string", "title": "Statut" },
+      "machine_id": { "type": "string", "title": "Machine ID" }
+    },
+    "required": ["job_id", "status"],
+    "title": "JobResult",
+    "type": "object"
+  }
+}

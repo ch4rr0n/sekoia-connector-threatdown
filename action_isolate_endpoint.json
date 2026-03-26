@@ -1,0 +1,31 @@
+{
+  "name": "Isolate Endpoint",
+  "uuid": "651e64c0-047b-4c08-af13-bf4d8a3d7530",
+  "description": "Isole un endpoint du réseau via ThreatDown.",
+  "slug": "isolate-endpoint",
+  "docker_parameters": "isolate-endpoint",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "machine_id": {
+        "description": "ID de la machine ThreatDown cible",
+        "type": "string",
+        "title": "Machine ID"
+      }
+    },
+    "required": ["machine_id"],
+    "title": "EndpointArguments",
+    "type": "object"
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "job_id":     { "type": "string", "title": "Job ID" },
+      "status":     { "type": "string", "title": "Statut" },
+      "machine_id": { "type": "string", "title": "Machine ID" }
+    },
+    "required": ["job_id", "status"],
+    "title": "JobResult",
+    "type": "object"
+  }
+}

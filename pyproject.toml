@@ -1,0 +1,20 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+name = "threatdown-connector"
+version = "1.0.0"
+description = "SEKOIA connector for ThreatDown (Malwarebytes Nebula)"
+authors = ["Your Team <team@example.com>"]
+packages = [{ include = "threatdown" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+sekoia-automation-sdk = "*"
+requests = "^2.31"
+pydantic = "^1.10"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0"
+pytest-mock = "^3.0"

@@ -1,0 +1,31 @@
+{
+  "name": "Delete Threat",
+  "uuid": "f5911044-ccc1-40af-ba41-21b9524109e0",
+  "description": "Supprime définitivement une menace en quarantaine ThreatDown.",
+  "slug": "delete-threat",
+  "docker_parameters": "delete-threat",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "threat_id": {
+        "description": "ID de la menace ThreatDown cible",
+        "type": "string",
+        "title": "Threat ID"
+      }
+    },
+    "required": ["threat_id"],
+    "title": "ThreatArguments",
+    "type": "object"
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "job_id":    { "type": "string", "title": "Job ID" },
+      "status":    { "type": "string", "title": "Statut" },
+      "threat_id": { "type": "string", "title": "Threat ID" }
+    },
+    "required": ["job_id", "status"],
+    "title": "JobResult",
+    "type": "object"
+  }
+}

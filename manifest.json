@@ -1,0 +1,32 @@
+{
+  "name": "ThreatDown",
+  "uuid": "95bdd869-a47e-4899-b333-afdb73ffe281",
+  "description": "ThreatDown (Malwarebytes Nebula) — intake logs and response actions",
+  "slug": "ThreatDown",
+  "version": "1.0.0",
+  "icon": "aHR0cHM6Ly9hdmF0YXJzLmdpdGh1YnVzZXJjb250ZW50LmNvbS91LzE2NjY1NzM2Nj9zPTIwMCZ2PTQ=",
+  "configuration": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "account_id": {
+        "description": "ThreatDown Account ID (visible dans l'URL Nebula)",
+        "type": "string",
+        "title": "Account ID"
+      },
+      "client_id": {
+        "description": "OAuth2 Client ID",
+        "type": "string",
+        "title": "Client ID"
+      },
+      "client_secret": {
+        "description": "OAuth2 Client Secret",
+        "type": "string",
+        "title": "Client Secret",
+        "secret": true
+      }
+    },
+    "required": ["account_id", "client_id", "client_secret"],
+    "title": "ThreatDownModuleConfiguration",
+    "type": "object"
+  }
+}

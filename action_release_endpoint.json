@@ -1,0 +1,31 @@
+{
+  "name": "Release Endpoint",
+  "uuid": "02a09119-cfe8-4939-859b-f44dd2ba013d",
+  "description": "Lève l'isolation réseau d'un endpoint ThreatDown.",
+  "slug": "release-endpoint",
+  "docker_parameters": "release-endpoint",
+  "arguments": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "machine_id": {
+        "description": "ID de la machine ThreatDown cible",
+        "type": "string",
+        "title": "Machine ID"
+      }
+    },
+    "required": ["machine_id"],
+    "title": "EndpointArguments",
+    "type": "object"
+  },
+  "results": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "job_id":     { "type": "string", "title": "Job ID" },
+      "status":     { "type": "string", "title": "Statut" },
+      "machine_id": { "type": "string", "title": "Machine ID" }
+    },
+    "required": ["job_id", "status"],
+    "title": "JobResult",
+    "type": "object"
+  }
+}

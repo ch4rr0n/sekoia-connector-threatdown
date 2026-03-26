@@ -1,0 +1,57 @@
+{
+  "name": "ThreatDown Intake",
+  "uuid": "3c7c7316-5d27-4d06-9657-0eb94e4fa780",
+  "description": "Collecte les détections, endpoints, quarantaine et événements d'audit depuis ThreatDown.",
+  "slug": "intake-threatdown",
+  "docker_parameters": "intake-threatdown",
+  "configuration": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "intake_key": {
+        "description": "Clé d'intake SEKOIA",
+        "type": "string",
+        "title": "Intake Key",
+        "secret": true
+      },
+      "intake_server": {
+        "description": "URL du serveur d'intake SEKOIA",
+        "type": "string",
+        "title": "Intake Server",
+        "default": "https://intake.sekoia.io"
+      },
+      "polling_interval": {
+        "description": "Intervalle de collecte en secondes",
+        "type": "integer",
+        "title": "Polling interval",
+        "default": 60
+      },
+      "collect_detections": {
+        "description": "Collecter les détections et alertes",
+        "type": "boolean",
+        "title": "Détections",
+        "default": true
+      },
+      "collect_endpoints": {
+        "description": "Collecter l'inventaire des endpoints",
+        "type": "boolean",
+        "title": "Inventaire endpoints",
+        "default": true
+      },
+      "collect_quarantine": {
+        "description": "Collecter les menaces en quarantaine",
+        "type": "boolean",
+        "title": "Quarantaine",
+        "default": true
+      },
+      "collect_audit": {
+        "description": "Collecter les événements d'audit",
+        "type": "boolean",
+        "title": "Audit",
+        "default": false
+      }
+    },
+    "required": ["intake_key"],
+    "title": "ThreatDownIntakeConfiguration",
+    "type": "object"
+  }
+}
